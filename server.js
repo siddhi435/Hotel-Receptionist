@@ -109,4 +109,4 @@ http.createServer((req,res)=>{
     return;
   }
   send(res,404,{error:"Not found"});
-}).listen(PORT,"127.0.0.1",()=>console.log(`Open http://localhost:${PORT}  (${KEY?"AI":"offline"} mode)`));
+}).listen(process.env.PORT || 3000, "0.0.0.0", () => console.log("Server running"));
