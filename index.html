@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hotel Voice Receptionist </title>
+<style>
+:root{--bg:#f4f1ea;--card:#fffdf8;--ink:#1f1d2b;--mut:#65736f;--acc:#120f6b;--line:#ddd6c8;--you:#e4efe9;--onacc:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#111817;--card:#19221f;--ink:#e9eee9;--mut:#98a7a1;--acc:#5cc2b4;--line:#2d3936;--you:#1f332e;--onacc:#0c1a18}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif;padding:16px}
+main{max-width:920px;margin:auto;display:grid;gap:14px;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+header{grid-column:1/-1}h1{font:600 26px/1.2 Georgia,serif;margin:0}h2{font-size:14px;margin:0 0 8px}
+p{margin:4px 0}.mut{color:var(--mut);font-size:13px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+aside{display:grid;gap:14px;align-content:start}
+#log{height:360px;overflow:auto;display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.m{padding:8px 12px;border-radius:12px;max-width:85%;border:1px solid var(--line);white-space:pre-wrap}
+.u{align-self:flex-end;background:var(--you)}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;padding:8px 14px;background:var(--card)}
+button{cursor:pointer}.pri{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#say{flex:1;min-width:0}
+#status{font-weight:600;color:var(--acc);min-height:22px}
+ul{margin:0;padding-left:18px}li{margin-bottom:4px}
+@media(max-width:700px){main{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>UNNA resto bar</h1>
+<p class="mut">Voice receptionist demo. The resort, rates and bookings are all made up. <span id="mode"></span></p>
+</header>
+<section>
+<div class="row">
+<button id="call" class="pri">Start call</button>
+<button id="mic" disabled>Speak</button>
+<select id="lang" aria-label="Language"><option value="en-IN">English</option><option value="hi-IN">Hindi</option><option value="mr-IN">Marathi</option></select>
+</div>
+<div id="log" aria-live="polite"></div>
+<div id="status">Press Start call</div>
+<form id="f" class="row">
+<input id="say" placeholder="Or type what the guest says" autocomplete="off" disabled>
+<button id="send" disabled>Send</button>
+</form>
+</section>
+<aside>
+<section><h2>Front desk board</h2><ul id="board"></ul></section>
+<section><h2>Try saying</h2><ul>
+<li>I need a room for two this weekend.</li>
+<li>Is breakfast included?</li>
+<li>Can someone pick me up from the airport?</li>
+<li>I'm in room 204 and need two extra towels.</li>
+<li>The AC isn't working and I want the manager.</li>
+</ul></section>
+</aside>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let S={msgs:[],board:[],live:false,lang:"en-IN"};
+let rec=null,busy=false,speaking=false,gen=0,abort=null,listening=false;
+
+const status=t=>$("status").textContent=t;
+function bubble(m){const d=document.createElement("div");d.className="m "+(m.role==="user"?"u":"a");d.textContent=m.content;$("log").append(d);$("log").scrollTop=1e9}
+function board(){$("board").replaceChildren(...(S.board.length?S.board.map(b=>b.text):["Nothing yet. Bookings and requests show up here."]).map(t=>{const li=document.createElement("li");li.textContent=t;return li}))}
+function add(role,content){const m={role,content};S.msgs.push(m);bubble(m)}
+function ui(){
+  $("call").textContent=S.live?"End call":"Start call";
+  $("mic").disabled=!S.live||!rec||(busy&&!speaking);
+  $("mic").textContent=speaking?"Interrupt":listening?"Stop listening":"Speak";
+  $("say").disabled=!S.live;
+  $("send").disabled=!S.live||(busy&&!speaking);
+}
+
+function speak(text){
+  const sy=window.speechSynthesis;
+  speaking=true;ui();status("Asha is speaking");
+  if(!sy){afterReply();return}
+  sy.cancel();
+  const g=gen,parts=text.match(/[^.!?।]+[.!?।]*/g)||[text];
+  const v=sy.getVoices().filter(v=>v.lang.replace("_","-").startsWith(S.lang.slice(0,2)));
+  const voice=v.find(x=>x.lang.replace("_","-")===S.lang&&/female|heera|neerja|swara|veena|lekha/i.test(x.name))||v.find(x=>x.lang.replace("_","-")===S.lang)||v[0];
+  parts.forEach((p,i)=>{
+    const u=new SpeechSynthesisUtterance(p);u.lang=S.lang;if(voice)u.voice=voice;
+    if(i===parts.length-1)u.onend=u.onerror=()=>{if(g===gen&&speaking)afterReply()};
+    sy.speak(u);
+  });
+}
+
+function stopSpeaking(){
+  if(!speaking)return;
+  gen++;speaking=false;busy=false;window.speechSynthesis?.cancel();ui();
+}
+
+function afterReply(){speaking=false;busy=false;ui();if(S.live){status("Your turn");listen()}}
+
+async function turn(text){
+  if(!S.live||busy||!text.trim())return;
+  stopListening();
+  add("user",text.trim());busy=true;ui();status("Asha is thinking");
+  const g=gen;abort=new AbortController();
+  try{
+    const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},signal:abort.signal,body:JSON.stringify({messages:S.msgs.slice(-30),lang:S.lang})});
+    const r=await res.json();
+    if(g!==gen)return;
+    if(!res.ok)throw new Error(r.error);
+    S.board=r.board;board();
+    add("assistant",r.text);speak(r.text);
+  }catch(e){
+    if(g!==gen)return;
+    busy=false;ui();status("Reply failed: "+e.message);
+  }
+}
+
+function listen(){
+  if(listening||busy||!S.live)return;
+  if(!rec){status("Voice input is not available here. Type instead.");return}
+  try{rec.lang=S.lang;rec.start();listening=true;status("Listening");ui()}catch(e){status("Press Speak to talk")}
+}
+function stopListening(){
+  if(!listening)return;
+  listening=false;rec.abort();ui();
+}
+
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){
+  rec=new SR();rec.interimResults=true;
+  rec.onresult=e=>{const r=e.results[e.results.length-1];$("say").value=r[0].transcript;if(r.isFinal&&listening){listening=false;$("say").value="";turn(r[0].transcript)}};
+  rec.onerror=e=>{
+    listening=false;ui();
+    if(e.error==="no-speech")status("I didn't hear anything. Press Speak.");
+    else if(e.error!=="aborted")status("Microphone problem: "+e.error+". You can type instead.");
+  };
+  rec.onend=()=>{listening=false;ui()};
+}
+
+$("mic").onclick=()=>{
+  if(speaking){stopSpeaking();listen();return}
+  if(listening)rec.stop();else listen();
+};
+$("call").onclick=()=>{
+  gen++;abort?.abort();window.speechSynthesis?.cancel();stopListening();busy=false;speaking=false;
+  if(S.live){S.live=false;ui();status("Call ended");return}
+  S.live=true;S.msgs=[];$("log").replaceChildren();
+  const hi=S.lang==="hi-IN"?"नमस्ते, UNNA रेस्टो बार में आपका स्वागत है। मैं आशा बोल रही हूँ, आपकी क्या मदद कर सकती हूँ?":S.lang==="mr-IN"?"नमस्कार, UNNA रेस्टो बारमध्ये आपले स्वागत आहे. मी आशा बोलत आहे. मी आपली कशी मदत करू शकते?":"Good day, thank you for calling UNNA resto bar. This is Asha at the front desk. How may I help you?";
+  add("assistant",hi);busy=true;speak(hi);
+};
+$("f").onsubmit=e=>{e.preventDefault();const t=$("say").value;if(!t.trim())return;stopSpeaking();if(busy)return;$("say").value="";turn(t)};
+$("lang").onchange=()=>{S.lang=$("lang").value};
+
+board();ui();
+fetch("/api/state").then(r=>r.json()).then(r=>{S.board=r.board;board();$("mode").textContent=r.ai?"AI mode":"Offline mode (no API key found)"});
+</script>
+</body>
+</html>
