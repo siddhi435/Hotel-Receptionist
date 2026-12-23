@@ -1,0 +1,4 @@
+{
+  "name": "hotel-receptionist",
+  "scripts": { "start": "node server.js" }
+}
