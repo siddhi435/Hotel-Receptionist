@@ -26,11 +26,20 @@ aside{display:contents}.panel{order:6}.guest-panel{position:fixed;z-index:20;rig
 .m{padding:11px 14px;border-radius:12px;max-width:85%;border:1px solid var(--line);white-space:pre-wrap}
 .u{align-self:flex-end;background:var(--you)}
 button,input,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;padding:10px 14px;background:var(--card)}
-button{cursor:pointer;transition:transform .15s,background .15s}button:hover:not(:disabled){transform:translateY(-1px)}.pri{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:650}
+button{min-height:44px;cursor:pointer;transition:transform .15s,background .15s}button:hover:not(:disabled){transform:translateY(-1px)}.pri{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:650}
 button:disabled{opacity:.45;cursor:default}
 .listing-panel,.dining-panel,.ops-panel,.staff-panel{animation:rise-in .55s both}.dining-panel{animation-delay:.08s}.ops-panel{animation-delay:.14s}.staff-panel{animation-delay:.2s}@keyframes rise-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 .room-card{animation:rise-in .45s both;transition:transform .2s ease}.room-card:nth-child(2){animation-delay:.07s}.room-card:nth-child(3){animation-delay:.14s}.room-card:hover{transform:translateY(-4px)}.room-card:before{transition:filter .25s ease,box-shadow .25s ease}.room-card:hover:before{filter:saturate(1.12);box-shadow:inset 0 -32px 55px rgba(20,20,20,.12),0 8px 20px rgba(20,20,20,.12)}
 .assistant-mark{animation:assistant-breathe 2.8s ease-in-out infinite}@keyframes assistant-breathe{0%,100%{box-shadow:0 0 0 0 rgba(49,87,246,.2)}50%{box-shadow:0 0 0 6px rgba(49,87,246,0)}}.guest-panel.open .assistant-mark{animation:none}.guest-panel{transition:width .22s ease,border-radius .22s ease,box-shadow .22s ease}.dining-card{transition:transform .2s ease,box-shadow .2s ease}.dining-card:hover{transform:translateY(-3px);box-shadow:0 9px 22px rgba(20,20,20,.09)}.dining-art{transition:background-size .3s ease}
+.reception-desk{order:1;background:transparent;border:0;padding:0;text-align:center}.reception-heading{display:flex;justify-content:space-between;align-items:center;max-width:780px;margin:0 auto 12px}.ai-label{display:inline-flex;align-items:center;gap:8px;color:#35614f;font-size:11px;font-weight:750;letter-spacing:.09em;text-transform:uppercase}.ai-label:before{content:"";width:8px;height:8px;border-radius:50%;background:#2f8b67}.reception-stage{position:relative;isolation:isolate;width:min(100%,760px);height:clamp(330px,48vh,490px);margin:auto;overflow:hidden;border-radius:24px 24px 12px 12px;background:linear-gradient(145deg,#d8d0c2,#eee9e0 55%,#c6bcae);box-shadow:0 16px 42px rgba(31,29,25,.13)}.reception-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 24%;z-index:-1}.portrait-placeholder{position:absolute;inset:0;display:grid;place-content:center;gap:10px;padding:24px;color:#56514a;background:radial-gradient(ellipse at 50% 32%,#f7f2e9 0 17%,transparent 18%),linear-gradient(145deg,#d8d0c2,#eee9e0 55%,#c6bcae);font-size:13px}.portrait-placeholder strong{font-size:18px}.reception-desk-front{position:absolute;z-index:1;left:0;right:0;bottom:0;height:22%;border-top:8px solid rgba(255,255,255,.22);background:linear-gradient(180deg,#8b6245,#63432f 18%,#563a2a);box-shadow:0 -8px 28px rgba(20,15,10,.12)}.reception-desk-front:after{content:"";position:absolute;left:7%;right:7%;top:26%;height:1px;background:rgba(255,255,255,.17)}.reception-state{position:absolute;z-index:2;left:50%;top:16px;transform:translateX(-50%);padding:9px 15px;border:1px solid rgba(255,255,255,.6);border-radius:99px;background:rgba(24,30,28,.75);color:#fff;font-size:12px;font-weight:700;white-space:nowrap;backdrop-filter:blur(8px)}.reception-caption{max-width:720px;min-height:50px;margin:14px auto 10px;padding:10px 18px;color:#31322e;font-size:clamp(16px,2vw,20px);font-weight:550}.reception-caption small{display:block;margin-bottom:3px;color:#74756e;font-size:10px;font-weight:750;letter-spacing:.1em;text-transform:uppercase}.reception-controls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}.reception-controls button{min-height:48px}.reception-controls #call{min-width:190px;border-radius:99px}.reception-controls #mic,.reception-controls #lang{min-height:48px;border-radius:99px}.reception-desk .assistant-body{width:min(100%,720px);margin:18px auto 0;padding:18px;text-align:left;border:1px solid #deded8;border-radius:18px;background:#fff}.reception-desk #log{height:220px;margin:12px 0}.reception-desk .chat-toggle{margin-top:10px;min-height:44px;border-radius:99px;background:transparent}.reception-desk .assistant-title{display:none}.reception-desk .assistant-launch{display:none}.reception-suggestions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px auto 0}.reception-suggestions button{min-height:44px;border-radius:99px;padding:8px 13px;background:#fff;border-color:#d4d4ce;font-size:12px}.reception-suggestions button:hover{border-color:#8b9b90;background:#f3f7f3}.staff-area{order:7;border:1px solid #dededb;border-radius:16px;background:#f7f6f2}.staff-area>summary{min-height:48px;padding:12px 18px;cursor:pointer;font-weight:700}.staff-area[open]>section{margin:0 12px 12px}.brand{margin-bottom:12px}
+.reception-stage.state-idle .reception-photo{animation:portrait-breathe 5s ease-in-out infinite}.reception-stage.state-listening:before{content:"";position:absolute;z-index:2;inset:8px;border:2px solid rgba(255,255,255,.85);border-radius:20px;box-shadow:0 0 0 0 rgba(255,255,255,.32);animation:listen-ring 1.8s ease-out infinite;pointer-events:none}.reception-stage.state-listening .reception-state{background:#087f5b}.reception-stage.state-thinking .reception-state{background:#534a40}.reception-stage.state-thinking .reception-state:after{content:"";display:inline-block;width:16px;text-align:left;animation:thinking-dots 1.2s steps(4,end) infinite}.reception-stage.state-speaking .reception-photo{animation:portrait-speaking .48s ease-in-out infinite alternate}.reception-stage.state-speaking .reception-state{background:#3157f6}@keyframes portrait-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.012)}}@keyframes portrait-speaking{from{transform:scale(1)}to{transform:scale(1.008)}}@keyframes listen-ring{0%{box-shadow:0 0 0 0 rgba(255,255,255,.28);opacity:.8}100%{box-shadow:0 0 0 18px rgba(255,255,255,0);opacity:1}}@keyframes thinking-dots{0%{content:""}25%{content:"."}50%{content:".."}75%,100%{content:"..."}}
+@media(max-width:760px){body{padding:10px}main{min-height:calc(100vh - 20px);padding:12px;border-radius:18px;gap:12px}header{padding-bottom:8px}.brand{margin-bottom:0}.brand-nav{gap:12px}.reception-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;margin-bottom:8px;text-align:left}.reception-heading .ai-label{grid-column:1;grid-row:1}.reception-heading #mode{grid-column:1;grid-row:2}.reception-heading #lang{grid-column:2;grid-row:1/span 2;width:120px;max-width:100%}.reception-stage{height:min(42vh,360px);min-height:280px;border-radius:18px 18px 10px 10px}.reception-caption{margin:8px auto 4px;padding:6px 8px;min-height:47px}.reception-controls{gap:7px}.reception-controls #call{min-width:170px}.reception-controls button{min-height:48px}.reception-suggestions{max-width:100%;gap:6px;margin-top:8px}.reception-suggestions button{min-height:44px;padding:7px 10px}.reception-desk .assistant-body{margin-top:12px;padding:12px}.brand-nav a{min-height:44px;display:flex;align-items:center}}
+@media(prefers-reduced-motion:reduce){.reception-stage.state-idle .reception-photo,.reception-stage.state-listening:before,.reception-stage.state-thinking .reception-state:after,.reception-stage.state-speaking .reception-photo{animation:none!important}}
+.reception-desk{width:100%;padding:16px 18px 20px;background:#123a34;color:#f7f1e2;border:1px solid #315c52;border-radius:20px;box-shadow:0 14px 34px rgba(25,36,31,.12)}.reception-heading{width:100%;max-width:none;margin:0 0 14px;padding:0 4px;text-align:left}.frontdesk-name{display:block;margin-top:3px;color:#e2bd71;font:600 15px Georgia,serif}.desk-tools{display:flex;align-items:center;gap:12px}.desk-tools .mut{color:#c1d0c9}.reception-heading #lang{min-height:44px;border-radius:8px;border-color:#456b60;background:#173f38;color:#fff}.reception-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.82fr);gap:16px;align-items:stretch}.reception-visual{min-width:0;padding:12px;border:1px solid #315c52;border-radius:18px;background:#17443d}.reception-stage{width:100%;height:clamp(340px,43vh,470px);border-radius:13px;background:#17453f;box-shadow:none}.reception-photo{z-index:0;object-position:center 22%}.portrait-placeholder{z-index:0;display:block;overflow:hidden;padding:0;background:#17453f}.portrait-placeholder svg{display:block;width:100%;height:100%;object-fit:cover}.portrait-placeholder-note{position:absolute;left:16px;bottom:28%;padding:7px 10px;border:1px solid rgba(255,255,255,.3);border-radius:8px;background:rgba(13,37,33,.8);color:#fff;font-size:11px}.portrait-placeholder-note strong,.portrait-placeholder-note span{display:block}.portrait-placeholder-note strong{font-size:12px}.reception-desk-front{z-index:1;display:grid;place-items:center;height:23%;border-top:7px solid #e9dfc8;background:linear-gradient(180deg,#805633,#65452f 22%,#583a28);box-shadow:0 -8px 22px rgba(12,22,18,.22)}.reception-desk-front:after{display:none}.reception-desk-front span{padding-top:6px;color:#e7bd67;font:18px Georgia,serif;letter-spacing:.12em}.reception-state{z-index:3;top:12px;left:12px;transform:none;padding:8px 12px;border-color:rgba(237,217,169,.42);background:rgba(14,47,41,.88);color:#fff5dc}.reception-stage.state-listening:before{z-index:2;inset:6px;border-radius:13px;border-color:#e3bc68;box-shadow:0 0 0 0 rgba(227,188,104,.24)}.reception-stage.state-listening .reception-state{background:#087f5b}.reception-stage.state-speaking .reception-state{background:#ad7a23}.reception-controls{justify-content:flex-start;margin-top:12px}.reception-controls #call{min-width:170px;border-color:#e3bd68;background:#e3bd68;color:#193d35}.reception-controls #call:hover:not(:disabled){background:#f0cc7c}.reception-controls #mic{border-color:#648176;background:#1c4a41;color:#fff}.conversation-panel{display:flex;flex-direction:column;min-width:0;padding:20px;border:1px solid #e4dccb;border-radius:18px;background:#f9f5ea;color:#18352f}.reception-caption{flex:1;max-width:none;min-height:150px;margin:0;padding:20px;border:1px solid #e7dfcf;border-radius:14px;background:#fffdf7;color:#26352f;text-align:left;font:17px/1.5 Georgia,serif;box-shadow:0 5px 16px rgba(42,39,30,.06)}.reception-caption small{margin-bottom:9px;color:#9a5e44;font:700 10px/1.4 Inter,Arial,sans-serif;letter-spacing:.06em}.conversation-status{min-height:25px;margin-top:14px;color:#57736a;font-size:12px}.conversation-form.row{display:flex;flex-wrap:nowrap;gap:8px;margin:0}.conversation-form #say{flex:1;width:0;min-width:0;height:48px;padding:10px 13px;border-color:#ddd5c5;border-radius:10px;background:#fff;font-size:13px}.conversation-form #send{min-width:70px;border-color:#e3bd68;border-radius:10px;background:#e3bd68;color:#183a33}.conversation-panel .reception-suggestions{justify-content:flex-start;gap:7px;margin:12px 0 0}.conversation-panel .reception-suggestions button{min-height:44px;padding:7px 10px;border-color:#b9b196;background:transparent;color:#173d35;font-size:11px}.conversation-panel .reception-suggestions button:hover{background:#eee7d6}.conversation-panel .chat-toggle{align-self:flex-start;margin-top:13px;padding:7px 12px;border-color:#b9b196;border-radius:99px;background:transparent;color:#254a40;font-size:12px}.conversation-panel .assistant-body{width:100%;margin:0;padding:0;border:0;background:transparent}.conversation-panel #log{height:180px;margin:12px 0 0;padding:4px 2px}.conversation-panel .m{font:13px/1.45 Inter,Arial,sans-serif}.conversation-panel .u{background:#e9e4d8}.reception-desk #status{color:#48695e}.reception-desk button:focus-visible,.reception-desk select:focus-visible,.reception-desk input:focus-visible{outline:3px solid #e3bd68;outline-offset:3px}
+@media(max-width:900px){.reception-layout{grid-template-columns:1fr}.reception-stage{height:min(43vh,420px);min-height:300px}.conversation-panel{padding:16px}.reception-caption{min-height:112px}}
+@media(max-width:760px){.reception-desk{padding:12px;border-radius:16px}.reception-heading{display:flex;gap:8px;margin-bottom:10px;padding:0 2px}.desk-tools{gap:7px}.reception-stage{height:min(42vh,360px);min-height:280px}.reception-controls{margin-top:9px}.conversation-panel{padding:12px}.reception-caption{min-height:100px;padding:15px;font-size:16px}.conversation-status{margin-top:10px}.conversation-panel .reception-suggestions{gap:5px}.conversation-panel .reception-suggestions button{padding:7px 8px;font-size:10px}}
+.reception-desk .ai-label{color:#d7e5dc;font-size:12px}.reception-desk .ai-label:before{background:#e3bd68}.portrait-placeholder-note{top:58px;right:auto;bottom:auto;left:12px;max-width:125px;font-size:10px}.portrait-placeholder-note strong{font-size:11px}
+@media(max-width:760px){.reception-heading .ai-label,.frontdesk-name,.desk-tools #lang{white-space:nowrap}.desk-tools #mode{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 .row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
 #say{flex:1;min-width:0}#status{font-weight:600;color:var(--acc);min-height:24px;font-size:13px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:1px}.small-note{font-size:11px;color:var(--mut);margin-top:18px}
@@ -46,85 +55,126 @@ header .brand{margin-bottom:0}
 .story-requests{width:min(58vw,760px);min-width:560px;align-items:flex-start}.story-requests .story-copy{padding-top:88px}.service-chip{position:absolute;z-index:2;right:22px;top:22px;border-radius:99px;padding:11px 16px;background:rgba(20,20,20,.84);font-size:11px;letter-spacing:.04em;font-weight:750}.service-chip span{margin-right:7px}.request-glass{max-width:560px}.metric-track:nth-of-type(2) i{background:rgba(255,255,255,.7)}
 @media(max-width:760px){header{padding-bottom:16px}.brand-nav{gap:10px;font-size:12px}.frontdesk-tag{display:none}.story-card{height:560px;min-height:560px}.story-reserve{width:84vw;min-width:84vw}.story-requests,.story-dining{width:72vw;min-width:72vw}.story-copy{padding:22px}.voice-chip{right:12px;top:12px;padding:10px 12px;font-size:10px}}
 @media(max-width:760px){.story-requests{width:84vw;min-width:84vw}.service-chip{right:12px;top:12px;padding:9px 11px;font-size:9px}.request-glass{padding:15px}.story-requests .story-copy{padding:20px}}
+.conversation-panel .reception-suggestions button.selected{border-color:#e3bd68;background:#e3bd68;color:#173d35}.reception-stage.state-idle .portrait-placeholder svg{animation:portrait-breathe 5s ease-in-out infinite}.reception-stage.state-speaking .portrait-placeholder svg{animation:portrait-speaking .48s ease-in-out infinite alternate}@media(prefers-reduced-motion:reduce){.reception-stage.state-idle .portrait-placeholder svg,.reception-stage.state-speaking .portrait-placeholder svg{animation:none!important}}
+.reception-desk{background:#ecebe7;color:var(--ink);border-color:#dededb;box-shadow:0 10px 26px rgba(20,20,20,.08)}.reception-desk .ai-label{color:#52545a}.reception-desk .ai-label:before{background:var(--acc)}.frontdesk-name{color:var(--acc)}.desk-tools .mut{color:var(--mut)}.reception-heading #lang{border-color:var(--line);background:var(--card);color:var(--ink)}.reception-visual{border-color:#dededb;background:#f3f2ee}.reception-stage{background:#d9dce5}.portrait-placeholder{background:#d9dce5}.portrait-placeholder-note{border-color:rgba(255,255,255,.4);background:rgba(20,20,20,.82)}.reception-state{border-color:rgba(255,255,255,.5);background:rgba(20,20,20,.82);color:#fff}.reception-stage.state-listening:before{border-color:var(--acc);box-shadow:0 0 0 0 rgba(49,87,246,.2)}.reception-stage.state-listening .reception-state,.reception-stage.state-speaking .reception-state{background:var(--acc);color:#fff}.reception-controls #call{border-color:var(--acc);background:var(--acc);color:var(--onacc)}.reception-controls #call:hover:not(:disabled){background:#2547d8}.reception-controls #mic{border-color:var(--line);background:var(--card);color:var(--ink)}.conversation-panel{border-color:#dededb;background:var(--card);color:var(--ink)}.reception-caption{border-color:#e2e2df;background:#fff;color:var(--ink)}.reception-caption small{color:#55565c}.conversation-status,.reception-desk #status{color:var(--mut)}.conversation-form #say{border-color:var(--line);background:#fff;color:var(--ink)}.conversation-form #send{border-color:var(--acc);background:var(--acc);color:var(--onacc)}.conversation-panel .reception-suggestions button{border-color:var(--line);background:#fff;color:var(--ink)}.conversation-panel .reception-suggestions button:hover{background:#f1f2fa}.conversation-panel .reception-suggestions button.selected{border-color:var(--acc);background:var(--acc);color:#fff}.conversation-panel .chat-toggle{border-color:var(--line);background:transparent;color:var(--ink)}.reception-desk button:focus-visible,.reception-desk select:focus-visible,.reception-desk input:focus-visible{outline-color:var(--acc)}
+#log[hidden]{display:none}
+.face-eyes{transform-box:fill-box;transform-origin:center;animation:face-blink 4.6s infinite}@keyframes face-blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.face-mouth-open{display:none;transform-box:fill-box;transform-origin:center top}.state-speaking .face-mouth{display:none}.state-speaking .face-mouth-open{display:inline;animation:face-talk .56s infinite}@keyframes face-talk{0%,100%{transform:scaleY(.25)}25%{transform:scaleY(1)}50%{transform:scaleY(.45)}75%{transform:scaleY(.85)}}
 </style>
 </head>
 <body>
 <main>
 <header>
-<div class="brand"><div class="wordmark">revnzo<span>®</span></div><nav class="brand-nav"><button id="topTalk" type="button">Talk</button><a href="#stays-list">Stays</a><a href="#dining">Food</a><a href="#frontdesk">Front desk</a><div class="frontdesk-tag">SOUTH GOA</div></nav></div>
+<div class="brand"><div class="wordmark">revnzo<span>®</span></div><nav class="brand-nav"><a href="#stays-list">Stays</a><a href="#dining">Food</a><div class="frontdesk-tag">SOUTH GOA</div></nav></div>
 </header>
-<section class="story-reel" aria-label="Hotel services"><div class="story-track">
-<article class="story-card story-reserve"><button id="heroTalk" class="voice-chip" type="button"><span aria-hidden="true">◖</span> VOICE AI CALL</button><div class="story-copy"><h1>Book the right stay.</h1><div class="sample-chat"><div><small>GUEST</small><p>Do you have a room for two?</p></div><div><small>REVNZO</small><p>I can check. What dates are you considering?</p></div><span class="example-label">Example conversation</span></div></div></article>
-<article class="story-card story-requests"><div class="service-chip"><span aria-hidden="true">▢</span> AUTOMATED REQUEST</div><div class="story-copy"><h2>Keep every request moving.</h2><div class="request-glass"><div class="request-meta"><span>Front desk · Team view</span><span>Live</span></div><strong>Guest requests at a glance.</strong><div class="metric-row"><span>Completed</span><b id="storyCompleted">0</b></div><div class="metric-track"><i id="storyProgress"></i></div><div class="metric-row"><span>Open</span><b id="storyOpen">0</b></div><div class="metric-track"><i id="storyOpenBar"></i></div><div class="attention"><b id="storyAttention">No open requests need attention.</b><br>Track handoffs on the staff board.</div></div></div></article>
-<article class="story-card story-dining"><div class="story-copy"><p class="eyebrow">FOOD &amp; DINING</p><h2>Make room for something good.</h2><p class="story-note">Breakfast, Tamarind restaurant, and room service—ready when you are.</p><a class="story-link" href="#dining">Explore dining <span>↗</span></a></div></article>
-</div></section>
-<section class="journey-section" id="guest-journey"><div class="journey-title"><p class="eyebrow">Guest and team, connected</p><h2>One request. Clear follow-through.</h2><p class="mut">Guest context stays attached as the right team picks up the work.</p></div><div class="journey-layout"><div class="guest-device"><div class="device-notch"></div><div class="guest-cover"><span>YOUR STAY</span><strong>Revnzo Hotel</strong></div><div class="guest-home"><p class="guest-greeting">Welcome</p><p class="mut">Guest services · South Goa</p><div class="guest-tabs"><button class="active" type="button">Requests</button><a href="#dining">Dining</a><a href="#stays-list">Stay</a></div><div class="guest-message"><small id="journeyGuestLabel">GUEST REQUEST</small><p id="journeyRequestText">Your requests will appear here.</p></div><div class="agent-message"><small>REVNZO</small><p id="journeyReplyText">Tell us what you need and we’ll route it to the right team.</p></div></div></div><div class="journey-bridge"><span></span><div>R</div><span></span><strong>Routed to your team</strong><p>Request details travel with the handoff.</p></div><article class="workflow-card"><div class="workflow-top"><strong>Revnzo <span>Guest operations</span></strong><span id="journeyStatus" class="workflow-status">Waiting</span><button id="journeyComplete" type="button" hidden>Mark complete</button></div><div class="workflow-request"><p class="eyebrow">REQUEST</p><h3 id="journeyTitle">No active request</h3><p class="mut" id="journeyContext">New guest requests will appear here.</p><div class="workflow-fields"><div><small>DEPARTMENT</small><strong id="journeyDepartment">—</strong></div><div><small>GUEST / ROOM</small><strong id="journeyRoom">—</strong></div></div></div><div class="workflow-steps"><div class="workflow-step done"><span>✓</span><div><strong>Request received</strong><p>Guest details captured</p></div></div><div class="workflow-step done"><span>✓</span><div><strong>Team routed</strong><p id="journeyRouteNote">Ready for staff follow-up</p></div></div><div class="workflow-step" id="journeyFinalStep"><span>3</span><div><strong id="journeyFinalTitle">Awaiting completion</strong><p>Update the request when the work is done</p></div></div></div></article></div></section>
-<section class="guest-panel" id="assistant">
-<div class="assistant-launch"><div class="assistant-mark" aria-hidden="true">R</div><div><div class="assistant-title">Talk to Revnzo</div><div class="mut" id="mode"></div></div><button id="assistantToggle" class="pri assistant-toggle" type="button" aria-expanded="false">Open</button></div>
-<div id="assistantBody" class="assistant-body" hidden>
-<div class="row">
-<button id="call" class="pri">Start call</button>
-<button id="mic" disabled>Speak</button>
-<select id="lang" aria-label="Language"><option value="en-IN">English</option><option value="hi-IN">Hindi</option><option value="mr-IN">Marathi</option></select>
-</div>
-<div id="log" aria-live="polite"></div>
-<div id="status">Press Start call</div>
-<form id="f" class="row">
-<input id="say" placeholder="Or type what the guest says" autocomplete="off" disabled>
-<button id="send" disabled>Send</button>
-</form>
-<p class="small-note">Hotel details and bookings shown here are sample information.</p>
-</div>
+<section class="reception-desk" id="assistant" aria-labelledby="receptionHeading">
+<div class="reception-heading"><div><span class="ai-label" id="receptionHeading">AI receptionist</span><span class="frontdesk-name">Revnzo Hotel</span></div><div class="desk-tools"><span class="mut" id="mode">Connecting…</span><select id="lang" aria-label="Conversation language"><option value="en-IN">English</option><option value="hi-IN">Hindi</option><option value="mr-IN">Marathi</option></select></div></div>
+<div class="reception-layout"><div class="reception-visual"><div class="reception-stage state-idle" id="receptionStage"><img id="receptionistPortrait" class="reception-photo" alt="Hotel receptionist at the front desk" hidden><div class="portrait-placeholder" id="portraitPlaceholder" hidden><!-- Add /assets/receptionist.png to replace this drawing --><svg viewBox="80 110 600 500" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Illustrated receptionist smiling behind the front desk"><path d="M200 640V260C200 170 280 122 380 122S560 170 560 260V640Z" fill="#cfd4e4" stroke="#3157f6" stroke-width="3"></path><g class="person">        <!-- hair back -->
+        <circle cx="380" cy="172" r="40" fill="#2b1b17"></circle>
+        <ellipse cx="380" cy="268" rx="88" ry="96" fill="#2b1b17"></ellipse>
+        <!-- neck and body -->
+        <path d="M355 320h50v62h-50Z" fill="#c98a66"></path>
+        <path d="M232 520C236 420 278 380 350 368L380 420L410 368C482 380 524 420 528 520Z" fill="#24356f"></path>
+        <path d="M350 368L380 442L410 368L396 360H364Z" fill="#fbf6ec"></path>
+        <path d="M350 368L322 396L366 466L380 442ZM410 368L438 396L394 466L380 442Z" fill="#2f478f"></path>
+        <path d="M366 372L380 390L394 372L388 366H372Z" fill="#c99f55"></path>
+        <path d="M380 388L366 428L380 420L394 428Z" fill="#c99f55"></path>
+        <rect x="430" y="436" width="62" height="22" rx="4" fill="#f0cd85"></rect>
+        <text x="461" y="451" text-anchor="middle" font-size="12" font-weight="600" fill="#2b1b17">REVNZO</text>
+        <!-- face -->
+        <ellipse cx="380" cy="272" rx="68" ry="80" fill="#dda07a"></ellipse>
+        <circle cx="312" cy="282" r="11" fill="#dda07a"></circle>
+        <circle cx="448" cy="282" r="11" fill="#dda07a"></circle>
+        <circle cx="312" cy="296" r="5" fill="#f0cd85"></circle>
+        <circle cx="448" cy="296" r="5" fill="#f0cd85"></circle>
+        <path d="M310 274C300 200 348 180 390 184C436 188 462 220 450 274C440 244 426 228 414 216C390 244 346 254 310 274Z" fill="#2b1b17"></path>
+        <path d="M338 260q15-9 30 0M392 260q15-9 30 0" fill="none" stroke="#4a2c22" stroke-width="4" stroke-linecap="round"></path>
+        <g class="face-eyes">
+          <ellipse cx="353" cy="278" rx="6" ry="8" fill="#2b1b17"></ellipse>
+          <ellipse cx="407" cy="278" rx="6" ry="8" fill="#2b1b17"></ellipse>
+          <circle cx="355" cy="275" r="2" fill="#fff"></circle>
+          <circle cx="409" cy="275" r="2" fill="#fff"></circle>
+        </g>
+        <path d="M380 284q-7 20 4 22" fill="none" stroke="#b57755" stroke-width="3" stroke-linecap="round"></path>
+        <ellipse cx="338" cy="306" rx="13" ry="7" fill="#d9806a" opacity=".55"></ellipse>
+        <ellipse cx="422" cy="306" rx="13" ry="7" fill="#d9806a" opacity=".55"></ellipse>
+<path class="face-mouth" d="M354 320Q380 346 406 320Q380 330 354 320Z" fill="#a33f4a" stroke="#a33f4a" stroke-width="3" stroke-linejoin="round"></path><g class="face-mouth-open"><path d="M360 318Q380 312 400 318Q394 344 380 344Q366 344 360 318Z" fill="#5a1f27" stroke="#a33f4a" stroke-width="4" stroke-linejoin="round"></path><path d="M365 320Q380 317 395 320L392 325H368Z" fill="#fff"></path></g>        <!-- hands -->
+        <ellipse cx="338" cy="480" rx="28" ry="13" fill="#dda07a"></ellipse>
+        <ellipse cx="422" cy="480" rx="28" ry="13" fill="#dda07a"></ellipse>
+</g></svg></div><div class="reception-desk-front" aria-hidden="true"><span>RECEPTION</span></div><div class="reception-state" id="receptionState" aria-live="polite">Ready when you are</div></div><div class="reception-controls"><button id="call" class="pri" type="button">Start call</button><button id="mic" type="button" disabled>Speak</button></div></div>
+<div class="conversation-panel"><div class="reception-caption" aria-live="polite"><small id="captionSpeaker">Front desk</small><span id="latestCaption">Start a call or ask us a question.</span></div><div id="status" class="conversation-status" role="status">Press Start call</div><form id="f" class="row conversation-form"><input id="say" aria-label="Message the receptionist" placeholder="Say something to the front desk…" autocomplete="off"><button id="send" class="pri">Send</button></form><div class="reception-suggestions" aria-label="Suggested questions"><button type="button" data-suggestion="Could you help me find a room?">Find a room</button><button type="button" data-suggestion="What time is breakfast?">Breakfast</button><button type="button" data-suggestion="Can I request something for my room?">Room request</button><button type="button" data-suggestion="Could I speak with someone at the front desk?">Speak to staff</button></div><button id="assistantToggle" class="chat-toggle" type="button" aria-expanded="false" aria-controls="log">Show conversation</button><div id="assistantBody" class="assistant-body"><div id="log" aria-live="polite" hidden></div></div></div></div>
 </section>
 <aside>
 <section class="listing-panel" id="stays-list"><div class="panel-head"><div><h2>Stays in South Goa</h2><p class="mut">Choose your dates to see availability and the full stay price.</p></div></div>
 <div class="booking-fields"><label>Check-in<input id="checkIn" type="date" required></label><label>Check-out<input id="checkOut" type="date" required></label><label>Guests<select id="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label><button id="searchRooms" class="pri" type="button">Search stays</button></div>
 <div id="roomCards" aria-live="polite"></div><div id="bookingForm" hidden><div class="booking-fields"><input id="guestName" class="wide" placeholder="Guest name" autocomplete="name"><input id="guestPhone" class="wide" placeholder="Phone number" autocomplete="tel"><button id="confirmBooking" class="pri wide" type="button">Book selected room</button></div></div><p class="booking-msg" id="bookingMsg" aria-live="polite"></p></section>
 <section class="dining-panel" id="dining"><div class="dining-heading"><p class="eyebrow">Good food, easy days</p><h2>Food &amp; dining</h2><p class="mut">A few easy ways to enjoy something delicious during your stay.</p></div><div class="dining-grid"><article class="dining-card"><div class="dining-art" aria-hidden="true">☕</div><div class="dining-copy"><h3>Breakfast</h3><p>Start the day at an easy pace. Breakfast is included with your stay.</p><span class="dining-chip">7:30 am – 10:30 am</span></div></article><article class="dining-card"><div class="dining-art" aria-hidden="true">🍽️</div><div class="dining-copy"><h3>Tamarind</h3><p>Our hotel restaurant is open for lunch and dinner.</p><span class="dining-chip">12 pm – 11 pm</span></div></article><article class="dining-card"><div class="dining-art" aria-hidden="true">🛎️</div><div class="dining-copy"><h3>Room service</h3><p>Send a food request to the front desk at any time.</p><span class="dining-chip">Available 24 hours</span><br><button id="requestRoomService" class="pri" type="button">Request room service</button></div></article></div></section>
-<section class="ops-panel" id="frontdesk"><div class="panel-head"><h2>Reservations &amp; guest operations</h2><span class="mut" id="stayCount"></span></div><div id="stays"><p class="mut">No reservations yet.</p></div></section>
+<details class="staff-area"><summary>Staff workspace</summary><section class="ops-panel" id="frontdesk"><div class="panel-head"><h2>Reservations &amp; guest operations</h2><span class="mut" id="stayCount"></span></div><div id="stays"><p class="mut">No reservations yet.</p></div></section>
 <section class="staff-panel" id="staff-board"><h2>Staff handoff board</h2><ul id="board"></ul><div class="task-queue"><div class="panel-head"><h3>Operations task queue</h3><div class="row"><span id="taskSummary" class="mut"></span><button id="enableStaffAlerts" type="button">Enable alerts</button></div></div><p id="staffNotification" class="staff-notice" aria-live="polite" hidden></p><div id="taskQueue"></div></div></section>
-<section class="examples-panel"><h2>Ask the front desk</h2><ul>
-<li>I need a room for two this weekend.</li>
-<li>Is breakfast included?</li>
-<li>Can someone pick me up from the airport?</li>
-<li>I'm in room 204 and need two extra towels.</li>
-<li>The AC isn't working and I want the manager.</li>
-</ul></section>
+</details>
 </aside>
 </main>
 <div id="guestNotification" class="guest-notification" role="status" aria-live="polite" hidden></div>
 <script>
+// Staff sign-in: sends the key with every API call from this tab.
+(()=>{let key="";try{key=sessionStorage.getItem("staffKey")||""}catch{}
+const realFetch=window.fetch.bind(window);
+window.fetch=(url,opts={})=>key&&String(url).startsWith("/api/")?realFetch(url,{...opts,headers:{...opts.headers,"x-staff-key":key}}):realFetch(url,opts);
+const btn=document.createElement("button");btn.type="button";btn.textContent=key?"Staff sign out":"Staff sign in";
+btn.style.cssText="position:fixed;left:12px;bottom:12px;z-index:1000;padding:8px 12px";
+btn.onclick=async()=>{try{if(key){sessionStorage.removeItem("staffKey");return location.reload()}
+const entered=window.prompt("Staff key:");if(!entered)return;
+const r=await realFetch("/api/state",{headers:{"x-staff-key":entered}}),data=await r.json();
+if(!data.staff)return window.alert("That staff key is not correct.");
+sessionStorage.setItem("staffKey",entered);location.reload()}catch{window.alert("Could not sign in.")}};
+document.body.appendChild(btn)})();
+</script>
+<script>
 const $=id=>document.getElementById(id);
 let S={msgs:[],board:[],bookings:[],live:false,lang:"en-IN",session:"",myRequestIds:new Set(),notifiedRequestIds:new Set(),followUpMinutes:30};
-let rec=null,busy=false,speaking=false,gen=0,abort=null,listening=false;
+let heard=false,utterance=0,silences=0,rec=null,busy=false,speaking=false,gen=0,abort=null,listening=false,pendingSuggestion="";
 
+const copy={"en-IN":{ready:"Ready when you are",listening:"Listening",thinking:"One moment",speaking:"Speaking",yourTurn:"Your turn",start:"Start call",end:"End call",speak:"Speak",stopListening:"Stop listening",interrupt:"Interrupt",missed:"Sorry, I missed that. Could you say it once more?",failed:"Sorry, that didn't go through. Please try again.",noVoice:"Voice input is not available here. Type instead.",pressSpeak:"Press Speak when you're ready.",takeTime:"Take your time…",tapHear:"Tap anywhere to hear me"},"hi-IN":{ready:"जब आप तैयार हों",listening:"सुन रही हूँ",thinking:"एक पल",speaking:"बोल रही हूँ",yourTurn:"अब आपकी बारी",start:"कॉल शुरू करें",end:"कॉल समाप्त करें",speak:"बोलें",stopListening:"सुनना बंद करें",interrupt:"रोकें",missed:"माफ़ कीजिए, मैं सुन नहीं पाई। क्या आप फिर से कहेंगे?",failed:"माफ़ कीजिए, जवाब नहीं मिल पाया। कृपया फिर कोशिश करें।",noVoice:"आवाज़ से बात करना उपलब्ध नहीं है। कृपया टाइप करें।",pressSpeak:"बोलने के लिए बटन दबाएँ।",takeTime:"आराम से बताइए…",tapHear:"जवाब सुनने के लिए कहीं भी टैप करें"},"mr-IN":{ready:"तुम्ही तयार असाल तेव्हा",listening:"ऐकत आहे",thinking:"एक क्षण",speaking:"बोलत आहे",yourTurn:"आता तुमची पाळी",start:"कॉल सुरू करा",end:"कॉल संपवा",speak:"बोला",stopListening:"ऐकणे थांबवा",interrupt:"थांबवा",missed:"माफ करा, मला ऐकू आले नाही. पुन्हा सांगाल का?",failed:"माफ करा, उत्तर मिळाले नाही. पुन्हा प्रयत्न करा.",noVoice:"आवाजातून बोलणे उपलब्ध नाही. कृपया टाइप करा.",pressSpeak:"बोलण्यासाठी बटण दाबा.",takeTime:"निवांत सांगा…",tapHear:"उत्तर ऐकण्यासाठी कुठेही टॅप करा"}};
+const tr=k=>copy[S.lang]?.[k]||copy["en-IN"][k];
 const status=t=>$("status").textContent=t;
-function bubble(m){const d=document.createElement("div");d.className="m "+(m.role==="user"?"u":"a");d.textContent=m.content;$("log").append(d);$("log").scrollTop=1e9}
+function bubble(m){const d=document.createElement("div");d.className="m "+(m.role==="user"?"u":"a");d.textContent=m.content;$("log").append(d);$("log").scrollTop=1e9;$("latestCaption").textContent=m.content;$("captionSpeaker").textContent=m.role==="user"?"You":"AI receptionist"}
 function board(){$("board").replaceChildren(...(S.board.length?S.board.map(b=>{const li=document.createElement("li"),text=document.createElement("span");text.textContent=b.text;li.append(text);if(b.kind==="request"){const state=document.createElement("span");state.className="pill";state.textContent=` · ${b.status||"Open"}`;li.append(state);if((b.status||"Open")==="Open"&&b.id){const done=document.createElement("button");done.type="button";done.textContent="Mark done";done.style.marginLeft="8px";done.onclick=async()=>{const r=await fetch("/api/frontdesk/request",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:b.id})}),data=await r.json();if(r.ok){S.board=data.board;board()}};li.append(done)}}return li}):["Nothing yet. Bookings and requests show up here."]).map(x=>typeof x==="string"?Object.assign(document.createElement("li"),{textContent:x}):x))}
 function renderStays(){const host=$("stays");$("stayCount").textContent=`${S.bookings.length} total`;if(!S.bookings.length){host.innerHTML='<p class="mut">No reservations yet.</p>';return}host.replaceChildren(...S.bookings.slice().reverse().map(b=>{const card=document.createElement("div");card.className="stay";const head=document.createElement("div"),title=document.createElement("strong"),state=document.createElement("span"),detail=document.createElement("p"),actions=document.createElement("div");head.className="stay-head";title.textContent=`${b.name} · ${b.room}`;state.className="pill";state.textContent=b.status||"Reserved";detail.className="mut";detail.textContent=`${b.reference} · ${b.from} → ${b.to} · ${b.guests} guest(s) · ${b.room_number?`Room ${b.room_number} · `:""}Paid ₹${(b.paid||0).toLocaleString("en-IN")} / ₹${b.total.toLocaleString("en-IN")}`;actions.className="stay-actions";head.append(title,state);card.append(head,detail,actions);const button=(label,action)=>{const x=document.createElement("button");x.type="button";x.textContent=label;x.onclick=()=>stayAction(action,b);actions.append(x)};if(b.status==="Reserved"||!b.status){button("Check in","check-in");button("Cancel","cancel")}if(b.status==="Checked in")button("Check out","check-out");if((b.paid||0)<b.total&&b.status!=="Cancelled"&&b.status!=="Checked out")button("Record payment","payment");return card}))}
 async function stayAction(action,b){let payload={reference:b.reference};if(action==="check-in"){payload.room_number=window.prompt("Assign room number:",b.room_number||"");if(payload.room_number===null)return}if(action==="payment"){const amount=window.prompt(`Remaining balance: ₹${(b.total-(b.paid||0)).toLocaleString("en-IN")}. Payment received:`);if(amount===null)return;payload.amount=Number(amount)}try{const r=await fetch(`/api/frontdesk/${action}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}),data=await r.json();if(!r.ok)throw Error(data.error);S.bookings=data.bookings;S.board=data.board;renderStays();board()}catch(e){window.alert(e.message)}}
 function add(role,content){const m={role,content};S.msgs.push(m);bubble(m)}
 function ui(){
-  $("call").textContent=S.live?"End call":"Start call";
+  $("call").textContent=S.live?tr("end"):tr("start");
   $("mic").disabled=!S.live||!rec||(busy&&!speaking);
-  $("mic").textContent=speaking?"Interrupt":listening?"Stop listening":"Speak";
-  $("say").disabled=!S.live;
-  $("send").disabled=!S.live||(busy&&!speaking);
+  $("mic").textContent=speaking?tr("interrupt"):listening?tr("stopListening"):tr("speak");
+  $("send").disabled=S.live&&busy&&!speaking;
+  const state=speaking?"speaking":busy?"thinking":listening?"listening":"idle",labels={idle:"Ready when you are",listening:"I’m listening",thinking:"One moment",speaking:"Speaking"};
+  $("receptionStage").className="reception-stage state-"+state;$("receptionState").textContent=tr(state==="idle"?"ready":state);
 }
 
+function pickVoice(){
+  const code=v=>v.lang.replace("_","-");
+  const score=v=>(code(v)===S.lang?4:0)+(/natural|neural|premium|enhanced/i.test(v.name)?8:0)+(/google/i.test(v.name)?3:0)+(/female|heera|neerja|swara|veena|lekha|aarohi|samantha/i.test(v.name)?2:0);
+  return window.speechSynthesis.getVoices().filter(v=>code(v).startsWith(S.lang.slice(0,2))).sort((x,y)=>score(y)-score(x))[0];
+}
+
+let speechGuard=0;
 function speak(text){
   const sy=window.speechSynthesis;
-  speaking=true;ui();status("Virtual receptionist is speaking");
+  speaking=true;ui();status(tr("speaking"));
   if(!sy){afterReply();return}
-  sy.cancel();
-  const g=gen,parts=text.match(/[^.!?।]+[.!?।]*/g)||[text];
-  const v=sy.getVoices().filter(v=>v.lang.replace("_","-").startsWith(S.lang.slice(0,2)));
-  const voice=v.find(x=>x.lang.replace("_","-")===S.lang&&/female|heera|neerja|swara|veena|lekha/i.test(x.name))||v.find(x=>x.lang.replace("_","-")===S.lang)||v[0];
-  parts.forEach((p,i)=>{
-    const u=new SpeechSynthesisUtterance(p);u.lang=S.lang;if(voice)u.voice=voice;
-    if(i===parts.length-1)u.onend=u.onerror=()=>{if(g===gen&&speaking)afterReply()};
-    sy.speak(u);
-  });
+  sy.cancel();clearTimeout(speechGuard);
+  const g=gen,id=++utterance;
+  const clean=text.replace(/[*_#`•]|\p{Extended_Pictographic}/gu,"").trim();
+  const voice=pickVoice();
+  const done=()=>{if(g===gen&&id===utterance&&speaking){clearTimeout(speechGuard);afterReply()}};
+  const u=new SpeechSynthesisUtterance(clean);u.lang=S.lang;u.rate=1;u.pitch=1.05;if(voice)u.voice=voice;
+  u.onstart=()=>{heard=true};
+  u.onend=done;
+  u.onerror=e=>{if(e.error==="not-allowed"&&g===gen&&id===utterance){clearTimeout(speechGuard);speaking=false;busy=false;ui();status(tr("tapHear"))}else done()};
+  sy.speak(u);
+  // some browsers never report the end of speech, so don't stay stuck
+  const guard=()=>{speechGuard=setTimeout(()=>{if(sy.speaking)guard();else done()},Math.max(4000,clean.length*90))};
+  guard();
 }
 
 function stopSpeaking(){
@@ -132,13 +182,14 @@ function stopSpeaking(){
   gen++;speaking=false;busy=false;window.speechSynthesis?.cancel();ui();
 }
 
-function afterReply(){speaking=false;busy=false;ui();if(S.live){status("Your turn");listen()}}
+function afterReply(){speaking=false;busy=false;ui();if(S.live){if(pendingSuggestion){const text=pendingSuggestion;pendingSuggestion="";$("say").value="";turn(text)}else{status(tr("yourTurn"));listen()}}}
 
 async function turn(text){
   if(!S.live||busy||!text.trim())return;
   stopListening();
   const priorRequestIds=new Set(S.board.filter(b=>b.kind==="request").map(b=>String(b.id)));
-  add("user",text.trim());busy=true;ui();status("Preparing a reply");
+  add("user",text.trim());busy=true;ui();status(tr("thinking"));
+  const slow=setTimeout(()=>{if(busy&&!speaking){$("captionSpeaker").textContent="AI receptionist";$("latestCaption").textContent=S.lang==="hi-IN"?"एक मिनट, देखती हूँ…":S.lang==="mr-IN"?"एक मिनिट, बघते…":"Let me check that for you…"}},1200);
   const g=gen;abort=new AbortController();
   try{
     const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},signal:abort.signal,body:JSON.stringify({messages:S.msgs.slice(-30),lang:S.lang,session:S.session})});
@@ -149,14 +200,15 @@ async function turn(text){
     add("assistant",r.text);speak(r.text);
   }catch(e){
     if(g!==gen)return;
-    busy=false;ui();status("Reply failed: "+e.message);
-  }
+    busy=false;ui();status(tr("failed"));console.error(e);
+    $("latestCaption").textContent=tr("missed");
+  }finally{clearTimeout(slow)}
 }
 
 function listen(){
   if(listening||busy||!S.live)return;
-  if(!rec){status("Voice input is not available here. Type instead.");return}
-  try{rec.lang=S.lang;rec.start();listening=true;status("Listening");ui()}catch(e){status("Press Speak to talk")}
+  if(!rec){status(tr("noVoice"));return}
+  try{rec.lang=S.lang;rec.start();listening=true;status(tr("listening"));ui()}catch(e){status(tr("pressSpeak"))}
 }
 function stopListening(){
   if(!listening)return;
@@ -166,10 +218,10 @@ function stopListening(){
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(SR){
   rec=new SR();rec.interimResults=true;
-  rec.onresult=e=>{const r=e.results[e.results.length-1];$("say").value=r[0].transcript;if(r.isFinal&&listening){listening=false;$("say").value="";turn(r[0].transcript)}};
+  rec.onresult=e=>{const r=e.results[e.results.length-1];$("say").value=r[0].transcript;if(r.isFinal&&listening){silences=0;listening=false;$("say").value="";turn(r[0].transcript)}};
   rec.onerror=e=>{
     listening=false;ui();
-    if(e.error==="no-speech")status("I didn't hear anything. Press Speak.");
+    if(e.error==="no-speech"){if(S.live&&!busy&&silences++<1){status(tr("takeTime"));setTimeout(listen,400)}else status(tr("pressSpeak"))}
     else if(e.error!=="aborted")status("Microphone problem: "+e.error+". You can type instead.");
   };
   rec.onend=()=>{listening=false;ui()};
@@ -181,29 +233,29 @@ $("mic").onclick=()=>{
 };
 $("call").onclick=()=>{
   gen++;abort?.abort();window.speechSynthesis?.cancel();stopListening();busy=false;speaking=false;
-  if(S.live){S.live=false;ui();status("Call ended");return}
+  if(S.live){S.live=false;pendingSuggestion="";ui();status(S.lang==="hi-IN"?"कॉल समाप्त हुई":S.lang==="mr-IN"?"कॉल संपला":"Call ended");return}
   S.live=true;S.session=`call-${Date.now()}-${Math.random().toString(36).slice(2)}`;S.msgs=[];$("log").replaceChildren();
-  const hi=S.lang==="hi-IN"?"नमस्ते, Revnzo होटल में आपका स्वागत है। मैं Revnzo की वर्चुअल असिस्टेंट हूँ। मैं आपकी कैसे मदद कर सकती हूँ?":"Good day, welcome to Revnzo Hotel. I am Revnzo's virtual assistant. How may I help you?";
+  const hour=new Date().getHours(),part=hour<12?"Good morning":hour<17?"Good afternoon":"Good evening";
+  const hi=S.lang==="hi-IN"?"नमस्ते! Revnzo में आपका स्वागत है। मैं यहाँ की AI रिसेप्शनिस्ट हूँ। बताइए, क्या मदद करूँ?":S.lang==="mr-IN"?"नमस्कार! Revnzo मध्ये तुमचं स्वागत आहे. मी इथली AI रिसेप्शनिस्ट आहे. सांगा, काय मदत करू?":`${part}, and welcome to Revnzo! I'm the AI receptionist here. What can I do for you?`;
+  silences=0;
   add("assistant",hi);busy=true;speak(hi);
 };
-$("f").onsubmit=e=>{e.preventDefault();const t=$("say").value;if(!t.trim())return;stopSpeaking();if(busy)return;$("say").value="";turn(t)};
-$("lang").onchange=()=>{S.lang=$("lang").value};
+$("f").onsubmit=e=>{e.preventDefault();const t=$("say").value;if(!t.trim())return;if(!S.live){pendingSuggestion=t;$("say").value="";$("call").click();return}stopSpeaking();if(busy)return;$("say").value="";turn(t)};
+$("lang").onchange=()=>{S.lang=$("lang").value;ui()};
 
+function showPortraitPlaceholder(){$("receptionistPortrait").hidden=true;$("portraitPlaceholder").hidden=false}
+$("receptionistPortrait").addEventListener("load",()=>{$("receptionistPortrait").hidden=false;$("portraitPlaceholder").hidden=true});
+$("receptionistPortrait").addEventListener("error",showPortraitPlaceholder);
+fetch("/api/receptionist-image").then(r=>r.json()).then(r=>{if(r.available){$("receptionistPortrait").src="/assets/receptionist.png"}else showPortraitPlaceholder()}).catch(showPortraitPlaceholder);
 board();ui();
-function updateStoryStats(){const requests=S.board.filter(b=>b.kind==="request"),completed=requests.filter(b=>b.status==="Completed").length,open=requests.length-completed,total=requests.length;$("storyCompleted").textContent=completed;$("storyOpen").textContent=open;$("storyProgress").style.width=total?Math.round(completed/total*100)+"%":"0%";$("storyOpenBar").style.width=total?Math.round(open/total*100)+"%":"0%";$("storyAttention").textContent=open?open+" open request"+(open===1?"":"s")+" need attention.":"No open requests need attention.";renderJourney();renderTaskQueue()}
-new MutationObserver(updateStoryStats).observe($("board"),{childList:true});
+function updateTaskViews(){renderTaskQueue()}
+new MutationObserver(updateTaskViews).observe($("board"),{childList:true});
 let knownTaskIds=new Set(),taskQueueReady=false;
 async function updateTask(id,action){try{const r=await fetch("/api/frontdesk/request",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,action})}),data=await r.json();if(!r.ok)throw Error(data.error);S.board=data.board;board()}catch(e){window.alert(e.message)}}
 $("enableStaffAlerts").onclick=async()=>{if(!("Notification" in window)){$("staffNotification").textContent="In-page task alerts are active in this dashboard.";$("staffNotification").hidden=false;return}const permission=await Notification.requestPermission();$("staffNotification").textContent=permission==="granted"?"Desktop alerts are enabled for new staff tasks.":"Desktop alerts are off; in-page task alerts remain active.";$("staffNotification").hidden=false};
 function renderTaskQueue(){const host=$("taskQueue");if(!host)return;const tasks=S.board.filter(x=>x.kind==="request"),open=tasks.filter(x=>x.status!=="Completed"),newTasks=tasks.filter(x=>x.id&&!knownTaskIds.has(String(x.id)));$("taskSummary").textContent=open.length+" active · "+open.filter(x=>x.needs_followup).length+" follow-up";if(taskQueueReady&&newTasks.length){const n=newTasks[newTasks.length-1];$("staffNotification").textContent="New "+(n.department||"Front desk")+" task assigned: "+n.text;$("staffNotification").hidden=false;window.setTimeout(()=>{$("staffNotification").hidden=true},6500);if("Notification" in window&&Notification.permission==="granted"){try{new Notification("New hotel task",{body:(n.department||"Front desk")+" · "+n.text})}catch{}}}tasks.forEach(t=>knownTaskIds.add(String(t.id)));if(!tasks.length){host.innerHTML='<p class="mut">New guest requests will be assigned here automatically.</p>';return}host.replaceChildren(...tasks.slice().reverse().map(t=>{const item=document.createElement("article"),head=document.createElement("div"),title=document.createElement("strong"),stage=document.createElement("span"),detail=document.createElement("p"),actions=document.createElement("div");item.className="task-ticket";head.className="task-ticket-head";title.textContent=t.department+" · "+(t.type||"Guest request");stage.className="task-stage"+(t.status==="In progress"?" progress":"");stage.textContent=t.status||"Open";detail.textContent=(t.assigned_to||t.department+" team")+" · "+t.text+" · "+new Date(t.created_at||Date.now()).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});head.append(title,stage);item.append(head,detail);if(t.needs_followup){const badge=document.createElement("span");badge.className="followup-badge";badge.textContent="Follow-up needed · task has been open 30+ minutes";item.append(badge)}actions.className="task-actions";const action=(label,value)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=()=>updateTask(t.id,value);actions.append(b)};if(t.status==="Open")action("Start task","start");if(t.status==="In progress")action("Mark complete","complete");if(t.needs_followup)action("Acknowledge follow-up","acknowledge");if(t.status!=="Completed")item.append(actions);return item}))}
-let lastAnimatedRequest="";
-function animateRequestFlow(){const b=S.board.filter(x=>x.kind==="request").at(-1),final=$("journeyFinalStep");if(!b){final.classList.add("awaiting");return}final.classList.remove("awaiting");const key=String(b.id||b.text);if(key===lastAnimatedRequest)return;lastAnimatedRequest=key;const steps=[...document.querySelectorAll(".workflow-step")];steps.forEach((step,index)=>{step.classList.remove("flow-in");step.style.setProperty("--flow-delay",index*600+"ms");void step.offsetWidth;step.classList.add("flow-in")});window.setTimeout(()=>steps.forEach(step=>step.classList.remove("flow-in")),2300)}
-new MutationObserver(animateRequestFlow).observe($("board"),{childList:true});
-function requestDepartment(text){const t=text.toLowerCase();if(/housekeeping|towel|clean|room service/.test(t))return"Housekeeping";if(/maintenance|broken|not working|water|\bac\b/.test(t))return"Maintenance";if(/dining|restaurant|food/.test(t))return"Restaurant";if(/payment|billing|refund|invoice/.test(t))return"Accounting";if(/reserv|booking/.test(t))return"Reservations";return"Front desk"}
-function renderJourney(){const b=S.board.filter(x=>x.kind==="request").at(-1),complete=b?.status==="Completed",match=b?.text.match(/^(.+?)\s*\(([^)]+)\):\s*(.*)$/),department=b?requestDepartment(b.text):"—",requestText=b?(match?.[3]||b.text):"Your requests will appear here.",context=b?(match?.[2]||"Guest details not provided"):"New guest requests will appear here.";$("journeyTitle").textContent=b?(match?.[3]||b.text):"No active request";$("journeyContext").textContent=b?context:"New guest requests will appear here.";$("journeyDepartment").textContent=department;$("journeyRoom").textContent=context;$("journeyGuestLabel").textContent=b?(match?.[2]||"GUEST REQUEST").toUpperCase():"GUEST REQUEST";$("journeyRequestText").textContent=requestText;$("journeyReplyText").textContent=b?(complete?"Your request has been marked complete by the team.":"Your request has been sent to "+department+" for follow-up."):"Tell us what you need and we’ll route it to the right team.";$("journeyStatus").textContent=b?(complete?"Completed":"Open"):"Waiting";$("journeyStatus").style.color=complete?"#25744b":"#a45b13";$("journeyRouteNote").textContent=b?department+" team · request details attached":"Ready for staff follow-up";$("journeyFinalTitle").textContent=complete?"Request completed":b?"Awaiting completion":"Awaiting a request";document.querySelectorAll(".workflow-step").forEach((step,index)=>{if(index<2)step.classList.toggle("done",!!b)});$("journeyFinalStep").classList.toggle("done",!!complete);$("journeyFinalStep").classList.toggle("current",!!b&&!complete);$("journeyFinalStep").querySelector("span").textContent=complete?"✓":"3";const button=$("journeyComplete");button.hidden=!b||complete||!b.id;button.onclick=async()=>{try{const r=await fetch("/api/frontdesk/request",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:b.id})}),data=await r.json();if(!r.ok)throw Error(data.error);S.board=data.board;board()}catch(e){window.alert(e.message)}}}
-updateStoryStats();animateRequestFlow();
-function toggleAssistant(open){$("assistant").classList.toggle("open",open);$("assistantBody").hidden=!open;$("assistantToggle").textContent=open?"Close":"Open";$("assistantToggle").setAttribute("aria-expanded",String(open))}
-$("assistantToggle").onclick=()=>toggleAssistant(!$("assistant").classList.contains("open"));$("topTalk").onclick=()=>toggleAssistant(true);$("heroTalk").onclick=()=>toggleAssistant(true);document.addEventListener("keydown",e=>{if(e.key==="Escape")toggleAssistant(false)});
+function toggleAssistant(open){$("log").hidden=!open;$("assistantToggle").textContent=open?"Hide conversation":"Show conversation";$("assistantToggle").setAttribute("aria-expanded",String(open))}
+$("assistantToggle").onclick=()=>toggleAssistant($("log").hidden);document.querySelectorAll("[data-suggestion]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-suggestion]").forEach(x=>x.classList.toggle("selected",x===b));if(!S.live||busy){pendingSuggestion=b.dataset.suggestion;if(S.live)status("I’ll ask that next.");else $("call").click();return}turn(b.dataset.suggestion)});document.addEventListener("keydown",e=>{if(e.key==="Escape")toggleAssistant(false)});updateTaskViews();
 const dateInput=d=>{const x=new Date();x.setDate(x.getDate()+d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`};
 $("checkIn").min=dateInput(0);$("checkIn").value=dateInput(0);$("checkOut").min=dateInput(1);$("checkOut").value=dateInput(1);
 $("checkIn").onchange=()=>{$("checkOut").min=$("checkIn").value;if($("checkOut").value<$("checkOut").min)$("checkOut").value=$("checkOut").min};
@@ -216,6 +268,15 @@ async function pollFrontdesk(){try{const r=await fetch("/api/state"),data=await 
 fetch("/api/state").then(r=>r.json()).then(r=>{S.board=r.board;S.bookings=r.bookings||[];S.followUpMinutes=r.follow_up_minutes||30;knownTaskIds=new Set(S.board.filter(b=>b.kind==="request").map(b=>String(b.id)));taskQueueReady=true;board();renderStays();$("mode").textContent=r.ai?"AI mode":"Offline mode"});
 setInterval(pollFrontdesk,8000);
 searchRooms();
+// Greet on arrival. If the browser blocks sound, greet on the guest's first tap or key press.
+function firstTouch(e){
+  removeEventListener("pointerdown",firstTouch,true);removeEventListener("keydown",firstTouch,true);
+  if(heard||!S.live||!window.speechSynthesis||e.target.closest?.("#call")||S.msgs.length!==1)return;
+  stopListening();busy=true;speak(S.msgs[0].content);
+}
+addEventListener("pointerdown",firstTouch,true);addEventListener("keydown",firstTouch,true);
+setTimeout(()=>{if(!S.live)$("call").click()},600);
 </script>
 </body>
 </html>
+
